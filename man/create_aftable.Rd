@@ -92,12 +92,11 @@ the form '[note 1]' to column headers, or in a special 'Notes' row.
 
 \subsection{How to supply hyperlinks}{
 
-You can provide text in Markdown link syntax (e.g.
-'[GOV.UK](https://www.gov.uk)', adding 'mailto:' before an
-email address) and the containing cell will be rendered as an external
-hyperlink in the output spreadsheet. Text in Markdown link syntax that does
-not contain a URL starting with 'http', 'https', 'ftp', or 'mailto' will be
-rendered as an internal hyperlink. Note that whole cells will become
+You can provide text in Markdown link syntax (e.g. \verb{[aftables GitHub](https://best-practice-and-impact.github.io/aftables/)} or \verb{[Email aftables](mailto:fake.address@aftables.com)}) and the containing cell will be
+rendered as an external hyperlink in the output spreadsheet. Text in Markdown
+link syntax that does not contain text which is a URL starting with 'http',
+'https', 'ftp', or 'mailto' (e.g. \verb{[Link to Table 1 worksheet](Table_1_sheet)}) will be rendered as an internal hyperlink and
+checked to ensure the target sheet exists. Note that whole cells will become
 hyperlinks; there is no support for selected words in a sentence to be
 rendered as a hyperlink.
 

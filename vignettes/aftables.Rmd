@@ -48,7 +48,7 @@ Each argument to `create_aftable()` provides the information needed to construct
 | `blank_cells` | No | Character vector | | A sentence that explains the reason for any blank cells in the sheet (if applicable) |
 | `custom_rows` | No | List of character vectors | | Arbitrary rows of text that the user wants to insert above a table, one list-item per sheet (contents, notes and tables sheets), one vector element per row |
 | `sources` | No | Character vector or List of character vectors | | A sentence provides the source of the data found in each table (only needed for sheets with `sheet_types` of 'table') |
-| `tables` | Yes | List of dataframes, although the cover sheet content can be provided as a list object and the contents can be 'auto'. | | The main content for each sheet, expressed as flat ([probably tidy](https://www.jstatsoft.org/article/view/v059i10)) dataframes of rows and columns, though the cover can be a list and the contents can be 'auto'. |
+| `tables` | Yes | List of dataframes, although the cover sheet content can be provided as a list object and the contents can be 'auto'. | | The main content for each sheet, expressed as flat ([probably tidy](https://www.jstatsoft.org/article/view/v059i10)) dataframes of rows and columns. |
 
 You can read more about these arguments and their requirements in the function's help pages, which you can access by running `?create_aftable` in the R console. See also the [terminology vignette](https://best-practice-and-impact.github.io/aftables/articles/terminology), `vignette("terminology", "aftables")`, for these terms and more.
 

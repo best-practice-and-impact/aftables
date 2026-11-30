@@ -281,10 +281,12 @@
       na.strings = ""
     )
 
-    wb <- .insert_hyperlinks(wb = wb,
-                             content = custom_rows_text,
-                             sheet = tab_title,
-                             start_row = start_row)
+    wb <- .insert_hyperlinks(
+      wb = wb,
+      content = custom_rows_text,
+      sheet = tab_title,
+      start_row = start_row
+    )
   }
 
   wb
@@ -327,10 +329,12 @@
       na.strings = ""
     )
 
-    wb <- .insert_hyperlinks(wb = wb,
-                             content = sources,
-                             sheet = tab_title,
-                             start_row = start_row)
+    wb <- .insert_hyperlinks(
+      wb = wb,
+      content = sources,
+      sheet = tab_title,
+      start_row = start_row
+    )
 
   }
 
@@ -502,11 +506,13 @@
   #=============================================================================
 
   if (sheet_type == "contents" || sheet_type == "notes") {
-    wb <- .insert_hyperlinks(wb = wb,
-                             sheet = tab_title,
-                             content = table,
-                             start_row = start_row,
-                             content_cell_references = table_cell_references)
+    wb <- .insert_hyperlinks(
+      wb = wb,
+      sheet = tab_title,
+      content = table,
+      start_row = start_row,
+      content_cell_references = table_cell_references
+    )
   }
 
   output
@@ -537,10 +543,12 @@
     na.strings = ""
   )
 
-  wb <- .insert_hyperlinks(wb = wb,
-                           sheet = tab_title,
-                           content = table,
-                           start_row = 2)
+  wb <- .insert_hyperlinks(
+    wb = wb,
+    sheet = tab_title,
+    content = table,
+    start_row = 2
+  )
 }
 
 
@@ -713,7 +721,9 @@
 
     content_cell_references <- dims_to_rowcol(content_cell_references)
 
-    content_cell_references <- t(outer(content_cell_references$col, content_cell_references$row, paste0))
+    content_cell_references <- t(
+      outer(content_cell_references$col, content_cell_references$row, paste0)
+    )
   }
 
   content_cell_references <- content_cell_references[content_links]

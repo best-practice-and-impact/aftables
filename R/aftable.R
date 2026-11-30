@@ -67,12 +67,14 @@
 #'
 #' ## How to supply hyperlinks
 #'
-#' You can provide text in Markdown link syntax (e.g.
-#' '\[GOV.UK\](https://www.gov.uk)', adding 'mailto:' before an
-#' email address) and the containing cell will be rendered as an external
-#' hyperlink in the output spreadsheet. Text in Markdown link syntax that does
-#' not contain a URL starting with 'http', 'https', 'ftp', or 'mailto' will be
-#' rendered as an internal hyperlink. Note that whole cells will become
+#' You can provide text in Markdown link syntax (e.g. `[aftables
+#' GitHub](https://best-practice-and-impact.github.io/aftables/)` or `[Email
+#' aftables](mailto:fake.address@aftables.com)`) and the containing cell will be
+#' rendered as an external hyperlink in the output spreadsheet. Text in Markdown
+#' link syntax that does not contain text which is a URL starting with 'http',
+#' 'https', 'ftp', or 'mailto' (e.g. `[Link to Table 1
+#' worksheet](Table_1_sheet)`) will be rendered as an internal hyperlink and
+#' checked to ensure the target sheet exists. Note that whole cells will become
 #' hyperlinks; there is no support for selected words in a sentence to be
 #' rendered as a hyperlink.
 #'
@@ -198,17 +200,11 @@ create_aftable <- function(tab_titles,
   if ("contents" %in% sheet_types &&
         tables[sheet_types == "contents"] == "auto") {
 
-    tables[sheet_types == "contents"][[1]] <-
-      tibble(
-        "Sheet name" = paste0(
-          "[",
-          tab_titles[!sheet_types %in% c("cover", "contents")],
-          "](",
-          tab_titles[!sheet_types %in% c("cover", "contents")],
-          ")"
-        ),
-        "Sheet title" = sheet_titles[!sheet_types %in% c("cover", "contents")]
-      )
+    tables[sheet_types == "contents"][[1]] <- auto_contents_table(
+      tab_titles,
+      sheet_titles,
+      sheet_types
+    )
   }
 
   x <- data.frame(
