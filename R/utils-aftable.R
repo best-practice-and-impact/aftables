@@ -122,7 +122,8 @@
   # Content of 'table' listcol must be single data.frame objects (or cover list)
   if (!all(unlist(lapply(x[["table"]], is.list)))) {
     stop(
-      "List-column 'table' must contain data.frame objects only. ",
+      "List-column 'table' must contain data.frame objects only, ",
+      "apart from contents which can be 'auto'. ",
       "The cover can also be of class 'list'.",
       call. = FALSE
     )
@@ -490,4 +491,29 @@
 
   x
 
+}
+
+
+
+#' Create auto contents table
+#'
+#' @param tab_titles tab_titles
+#' @param sheet_titles sheet_titles
+#' @param sheet_types sheet_types
+#' @noRd
+#' @returns table
+auto_contents_table <- function(tab_titles,
+                                sheet_titles,
+                                sheet_types) {
+
+  tibble(
+    "Sheet name" = paste0(
+      "[",
+      tab_titles[!sheet_types %in% c("cover", "contents")],
+      "](",
+      tab_titles[!sheet_types %in% c("cover", "contents")],
+      ")"
+    ),
+    "Sheet title" = sheet_titles[!sheet_types %in% c("cover", "contents")]
+  )
 }
