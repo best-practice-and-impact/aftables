@@ -215,7 +215,7 @@ test_that("absence of note sheets doesn't prevent aftable formation", {
       test_aftable <- as_aftable(test_demo_df),
       "There are 2 tables but 3 in the contents sheet."
     ),
-    "You have notes in your tables, but no 'notes' sheet."
+    "You have notes in your table sheets, but no 'notes' sheet."
   )
 
   expect_s3_class(test_aftable, "aftable")
@@ -226,6 +226,75 @@ test_that("absence of note sheets doesn't prevent aftable formation", {
   )
 
   expect_s3_class(test_wb, c("wbWorkbook", "R6"))
+})
+
+test_that("notes in sheet location other than Notes column are detected", {
+  # remove Notes sheet
+  test_demo_df <- demo_df[demo_df$sheet_type != "notes", ]
+
+  # remove Notes column from Table 1
+  test_demo_df$table[[3]] <- test_demo_df$table[[3]][-7]
+
+  # Remove note from Table 1 column headers
+  names(test_demo_df$table[[3]])[2] <- "Numeric"
+
+  # Only notes in columns are left to trigger the warning
+  expect_warning(
+    expect_warning(
+      expect_warning(
+        test_aftable <- as_aftable(test_demo_df),
+        "There are 2 tables but 3 in the contents sheet."
+      ),
+      "There's no blank cells in these tables, but you've provided a reason for blank cells: Table_1."
+    ),
+    "You have notes in your table sheets, but no 'notes' sheet."
+  )
+
+  # remove notes from Table 1
+  test_demo_df$table[[3]][3] <-
+    c("1", "2", "3", "4", NA_character_, "6", "7", "8", "9", NA_character_)
+
+  # add a note to the sheet title for Table 1
+  test_demo_df$sheet_title[[3]] <- "Table_1: First Example Sheet [Note]"
+
+  # only note in sheet title can trigger the warning
+  expect_warning(
+    expect_warning(
+      test_aftable <- as_aftable(test_demo_df),
+      "There are 2 tables but 3 in the contents sheet."
+    ),
+    "You have notes in your table sheets, but no 'notes' sheet."
+  )
+
+  # remove sheet_title note and add note to custom_rows
+  test_demo_df$sheet_title[[3]] <- "Table_1: First Example Sheet"
+
+  # add a note to the custom rows for Table 1
+  test_demo_df$custom_rows[[4]][1] <- "A custom row [with a note]"
+
+  # Only notes in custom rows can trigger the warning
+  expect_warning(
+    expect_warning(
+      test_aftable <- as_aftable(test_demo_df),
+      "There are 2 tables but 3 in the contents sheet."
+    ),
+    "You have notes in your table sheets, but no 'notes' sheet."
+  )
+
+  # remove custom_rows note and add note to blank_cells
+  test_demo_df$custom_rows[[4]][1] <- "A custom row"
+
+  test_demo_df$blank_cells[3] <-
+    "Blank cells indicate that there's no [note] in that row."
+
+  # Only notes in blank cells can trigger the warning
+  expect_warning(
+    expect_warning(
+      test_aftable <- as_aftable(test_demo_df),
+      "There are 2 tables but 3 in the contents sheet."
+    ),
+    "You have notes in your table sheets, but no 'notes' sheet."
+  )
 })
 
 test_that("tab_titles with starting numeral will error", {

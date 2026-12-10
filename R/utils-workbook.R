@@ -47,14 +47,74 @@
   }
 }
 
+# check for notes in sheet titles, custom rows, blank cells, table headers,-----
+# existence of notes column, and notes in other table cells---------------------
+# sources are not checked as it should only contain links using markdown syntax-
+
 .has_notes <- function(content, tab_title) {
+
+  sheet_title <- content[content$tab_title == tab_title, "sheet_title"]
+
+  has_title_notes <- grepl("(?<=\\[).*(?=\\])", sheet_title, perl = TRUE)
+
   table_names <- names(content[content$tab_title == tab_title, "table"][[1]])
 
-  has_header_notes <- any(grepl("(?<=\\[).*(?=\\])", table_names, perl = TRUE))
+  has_header_notes <-
+    any(
+      grepl(
+        "(?<=\\[).*(?=\\])",
+        table_names,
+        perl = TRUE
+      )
+    )
 
   has_notes_column <- any(tolower(table_names) %in% "notes")
 
-  any(has_header_notes, has_notes_column)
+  custom_rows <- content[content$tab_title == tab_title, "custom_rows"][[1]]
+
+  # custom rows could contain links using markdown syntax [text](link)
+  # don't detect them as notes
+  has_custom_rows_notes <-
+    any(
+      grepl(
+        "(?<=\\[).*(?=\\](?!\\(.*\\)))",
+        custom_rows,
+        perl = TRUE
+      )
+    )
+
+  blank_cells <- content[content$tab_title == tab_title, "blank_cells"][[1]]
+
+  has_blank_cells_notes <-
+    any(
+      grepl(
+        "(?<=\\[).*(?=\\])",
+        blank_cells,
+        perl = TRUE
+      )
+    )
+
+  table <- content[content$tab_title == tab_title, "table"][[1]]
+
+  table_without_notes <- table[table_names != "Notes"]
+
+  has_table_cell_notes <-
+    any(
+      grepl(
+        "(?<=\\[).*(?=\\])",
+        unlist(table_without_notes, use.names = FALSE),
+        perl = TRUE
+      )
+    )
+
+  any(
+    has_title_notes,
+    has_header_notes,
+    has_notes_column,
+    has_custom_rows_notes,
+    has_blank_cells_notes,
+    has_table_cell_notes
+  )
 }
 
 .extract_note_values <- function(content, tab_title) {

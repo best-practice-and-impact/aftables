@@ -331,7 +331,7 @@
   if (has_notes_sheet) {
     if (!has_notes) {
       warning(
-        "You have a 'notes' sheet, but no notes in your tables.",
+        "You have a 'notes' sheet, but no notes in your table sheets.",
         call. = FALSE
       )
     }
@@ -340,7 +340,7 @@
   if (has_notes) {
     if (!has_notes_sheet) {
       warning(
-        "You have notes in your tables, but no 'notes' sheet.",
+        "You have notes in your table sheets, but no 'notes' sheet.",
         call. = FALSE
       )
     }

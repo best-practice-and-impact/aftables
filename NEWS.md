@@ -1,6 +1,7 @@
 # aftables (development version)
 
 *  `create_aftable` now accepts a list of character vectors for `sources` argument. This allows multiple sources per sheet.
+* {aftables} now checks for notes in sheet titles, custom rows and other cells of tables in addition table column headers and Notes columns (#89)
 
 # aftables 2.1.0
 
