@@ -16,7 +16,8 @@ importFrom(dplyr,
   all_of,
   everything,
   filter,
-  mutate
+  mutate,
+  select
 )
 importFrom(pillar,tbl_sum)
 importFrom(purrr,
@@ -31,6 +32,7 @@ importFrom(rlang,
   '%||%',
   .data
 )
+importFrom(stringi,stri_detect_regex)
 importFrom(stringr,
   str_extract,
   str_replace,

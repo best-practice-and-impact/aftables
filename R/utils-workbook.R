@@ -47,9 +47,11 @@
   }
 }
 
-# check for notes in sheet titles, custom rows, blank cells, table headers,-----
-# existence of notes column, and notes in other table cells---------------------
-# sources are not checked as it should only contain links using markdown syntax-
+# check for notes in sheet titles, custom rows, blank cells, table headers -----
+# sources, existence of notes column, and notes in other table cells------------
+
+#' @importFrom stringi stri_detect_regex
+#' @importFrom dplyr select
 
 .has_notes <- function(content, tab_title) {
 
@@ -94,16 +96,35 @@
       )
     )
 
+  # sources would usually contain links using markdown syntax [text](link)
+  # but could be just regular text
+  sources <- content[content$tab_title == tab_title, "sources"][[1]]
+
+  has_sources_notes <-
+    any(
+      grepl(
+        "(?<=\\[).*(?=\\](?!\\(.*\\)))",
+        sources,
+        perl = TRUE
+      )
+    )
+
   table <- content[content$tab_title == tab_title, "table"][[1]]
 
   table_without_notes <- table[table_names != "Notes"]
 
+  # check only non-numeric columns for notes
+  # stop when a note is detected instead of checking the entire table
   has_table_cell_notes <-
     any(
-      grepl(
-        "(?<=\\[).*(?=\\])",
-        unlist(table_without_notes, use.names = FALSE),
-        perl = TRUE
+      stri_detect_regex(
+        str = unlist(
+          table_without_notes |>
+            select(!where(is.numeric)),
+          use.names = FALSE
+        ),
+        pattern = "(?<=\\[).*(?=\\])",
+        max_count = 1
       )
     )
 
@@ -111,6 +132,7 @@
     has_title_notes,
     has_header_notes,
     has_notes_column,
+    has_sources_notes,
     has_custom_rows_notes,
     has_blank_cells_notes,
     has_table_cell_notes

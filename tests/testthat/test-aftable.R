@@ -295,6 +295,21 @@ test_that("notes in sheet location other than Notes column are detected", {
     ),
     "You have notes in your table sheets, but no 'notes' sheet."
   )
+
+  # remove blank_cells note and set source as text with note
+  test_demo_df$blank_cells[3] <-
+    "Blank cells indicate that there's no note in that row."
+
+  test_demo_df$sources[[4]][1] <- "The Source Material, 2024. [Note 1]"
+  # Only notes in sources can trigger the warning
+  expect_warning(
+    expect_warning(
+      test_aftable <- as_aftable(test_demo_df),
+      "There are 2 tables but 3 in the contents sheet."
+    ),
+    "You have notes in your table sheets, but no 'notes' sheet."
+  )
+
 })
 
 test_that("tab_titles with starting numeral will error", {
